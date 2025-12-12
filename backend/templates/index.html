@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSize AI - Perfect Fit Every Time</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>SmartSize AI</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#features">Features</a>
+                    <a href="#brands">Brands</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Perfect Fit with AI</h1>
+                <p class="hero-subtitle">Upload your photo and get accurate size recommendations across 6 top brands automatically</p>
+                
+                <div class="upload-container">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Your Full Body Photo</h3>
+                        <p>For best results, wear fitted clothing and stand straight</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-camera"></i>
+                            Choose Photo
+                        </button>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <!-- Manual Input -->
+                    <div class="manual-input-section">
+                        <div class="section-header">
+                            <h4><i class="fas fa-ruler"></i> Or Enter Measurements Manually</h4>
+                        </div>
+                        <div class="measurement-grid">
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="heightInput" placeholder="170">
+                            </div>
+                            <div class="input-group">
+                                <label>Chest (cm)</label>
+                                <input type="number" id="chestInput" placeholder="90">
+                            </div>
+                            <div class="input-group">
+                                <label>Waist (cm)</label>
+                                <input type="number" id="waistInput" placeholder="80">
+                            </div>
+                            <div class="input-group">
+                                <label>Hip (cm)</label>
+                                <input type="number" id="hipInput" placeholder="95">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeSize()">
+                        <i class="fas fa-magic"></i>
+                        Analyze My Size
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Section -->
+    <section id="loading-section" class="loading-section">
+        <div class="container">
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <h3>AI is analyzing your body measurements</h3>
+                <p>Comparing sizes across 6 brands...</p>
+                <div class="loading-steps">
+                    <div class="step active">
+                        <i class="fas fa-image"></i>
+                        <span>Processing Image</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-ruler-combined"></i>
+                        <span>Measuring Proportions</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-store"></i>
+                        <span>Comparing Brands</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your Personalized Size Analysis</h2>
+                <p>Based on AI analysis of your body measurements</p>
+            </div>
+
+            <!-- Main Results Grid -->
+            <div class="results-grid">
+                <!-- Size Prediction Card -->
+                <div class="result-card primary-card">
+                    <div class="card-header">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Your Recommended Size</h3>
+                    </div>
+                    <div class="size-display" id="sizeDisplay">
+                        <span class="size-value">-</span>
+                        <div class="confidence-badge" id="confidenceBadge">
+                            <span class="confidence-text">Confidence: -%</span>
+                        </div>
+                    </div>
+                    <div class="size-reasoning" id="sizeReasoning">
+                        <p>Upload a photo to get your personalized size recommendation</p>
+                    </div>
+                </div>
+
+                <!-- Measurements Card -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <i class="fas fa-ruler-combined"></i>
+                        <h3>Body Measurements</h3>
+                    </div>
+                    <div class="measurements-list" id="measurementsList">
+                        <div class="measurement-item">
+                            <span class="measurement-label">Height</span>
+                            <span class="measurement-value">- cm</span>
+                        </div>
+                        <div class="measurement-item">
+                            <span class="measurement-label">Chest</span>
+                            <span class="measurement-value">- cm</span>
+                        </div>
+                        <div class="measurement-item">
+                            <span class="measurement-label">Waist</span>
+                            <span class="measurement-value">- cm</span>
+                        </div>
+                        <div class="measurement-item">
+                            <span class="measurement-label">Hip</span>
+                            <span class="measurement-value">- cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Brand Comparison -->
+                <div class="result-card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Multi-Brand Size Comparison</h3>
+                        <p class="card-subtitle">Your recommended size across 6 top brands</p>
+                    </div>
+                    <div class="brands-grid" id="brandsGrid">
+                        <!-- Brand cards will be dynamically inserted here -->
+                        <div class="brand-placeholder">
+                            <p>Upload a photo to see your sizes across different brands</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Recommendations -->
+                <div class="result-card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-star"></i>
+                        <h3>Recommended For You</h3>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <div class="product-placeholder">
+                            <p>Get personalized product recommendations based on your size</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Section -->
+            <div class="feedback-section">
+                <div class="feedback-card">
+                    <h4><i class="fas fa-comment-alt"></i> How was your fit?</h4>
+                    <p>Help us improve by providing feedback</p>
+                    <div class="feedback-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Actual Size You Wear</label>
+                                <select id="actualSizeSelect">
+                                    <option value="">Select size</option>
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="XXL">XXL</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Fit Rating</label>
+                                <div class="rating-stars" id="ratingStars">
+                                    <span class="star" onclick="setRating(1)">★</span>
+                                    <span class="star" onclick="setRating(2)">★</span>
+                                    <span class="star" onclick="setRating(3)">★</span>
+                                    <span class="star" onclick="setRating(4)">★</span>
+                                    <span class="star" onclick="setRating(5)">★</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="feedback-btn" onclick="submitFeedback()">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Feedback
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2>Why Choose SmartSize AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-camera"></i>
+                    <h4>Photo Analysis</h4>
+                    <p>Upload a single photo and get accurate body measurements using advanced AI</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h4>Multi-Brand Sizing</h4>
+                    <p>Get size recommendations for 6 top brands automatically</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>AI Powered</h4>
+                    <p>Uses Google Gemini AI for precise measurement analysis</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h4>Smart Recommendations</h4>
+                    <p>Get personalized product suggestions that fit you perfectly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>SmartSize AI</span>
+                </div>
+                <p>Perfect fit, powered by AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Multi-brand display logic
+        function displayMultiBrandResults(brandPredictions) {
+            const brandsGrid = document.getElementById('brandsGrid');
+            
+            // Clear placeholder
+            brandsGrid.innerHTML = '';
+            
+            // Create brand cards
+            brandPredictions.forEach(brand => {
+                const confidencePercent = Math.round(brand.confidence * 100);
+                const confidenceClass = confidencePercent >= 85 ? 'high' : 
+                                       confidencePercent >= 70 ? 'medium' : 'low';
+                
+                const brandCard = document.createElement('div');
+                brandCard.className = 'brand-card';
+                brandCard.innerHTML = `
+                    <div class="brand-header">
+                        <h4>${brand.brand}</h4>
+                        <span class="confidence-badge ${confidenceClass}">${confidencePercent}%</span>
+                    </div>
+                    <div class="brand-size">
+                        <div class="size-value">${brand.predicted_size}</div>
+                        <div class="size-label">Recommended Size</div>
+                    </div>
+                    <div class="brand-details">
+                        <p><i class="fas fa-tshirt"></i> ${brand.fit_type}</p>
+                        <p class="fit-notes"><i class="fas fa-lightbulb"></i> ${brand.fit_notes}</p>
+                    </div>
+                `;
+                
+                brandsGrid.appendChild(brandCard);
+            });
+        }
+        
+        // Update the analyzeSize function to handle multi-brand results
+        function analyzeSize() {
+            // Get image or measurements
+            const imageInput = document.getElementById('imageInput');
+            const height = document.getElementById('heightInput').value || 170;
+            const chest = document.getElementById('chestInput').value || 90;
+            const waist = document.getElementById('waistInput').value || 80;
+            const hip = document.getElementById('hipInput').value || 95;
+            
+            // Show loading
+            document.getElementById('loading-section').style.display = 'block';
+            document.getElementById('results-section').style.display = 'none';
+            
+            let requestData = {};
+            
+            if (imageInput.files.length > 0) {
+                // Convert image to base64
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result.split(',')[1];
+                    requestData = {
+                        image: base64Image,
+                        clothing_type: 'T-Shirts'
+                    };
+                    sendAnalysisRequest(requestData);
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                // Use manual measurements
+                requestData = {
+                    measurements: {
+                        height_cm: height,
+                        chest_cm: chest,
+                        waist_cm: waist,
+                        hip_cm: hip
+                    },
+                    clothing_type: 'T-Shirts'
+                };
+                sendAnalysisRequest(requestData);
+            }
+        }
+        
+        function sendAnalysisRequest(data) {
+            fetch('/api/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                // Hide loading
+                document.getElementById('loading-section').style.display = 'none';
+                document.getElementById('results-section').style.display = 'block';
+                
+                if (result.success) {
+                    // Update main size
+                    document.getElementById('sizeDisplay').querySelector('.size-value').textContent = 
+                        result.main_prediction.predicted_size;
+                    
+                    // Update confidence
+                    const confidencePercent = Math.round(result.main_prediction.confidence * 100);
+                    document.getElementById('confidenceBadge').querySelector('.confidence-text').textContent = 
+                        `Confidence: ${confidencePercent}%`;
+                    
+                    // Update reasoning
+                    document.getElementById('sizeReasoning').innerHTML = 
+                        `<p>${result.main_prediction.size_reasoning}</p>`;
+                    
+                    // Update measurements
+                    const measurements = result.body_measurements;
+                    const measurementItems = document.querySelectorAll('.measurement-item');
+                    measurementItems[0].querySelector('.measurement-value').textContent = `${measurements.height_cm} cm`;
+                    measurementItems[1].querySelector('.measurement-value').textContent = `${measurements.chest_cm} cm`;
+                    measurementItems[2].querySelector('.measurement-value').textContent = `${measurements.waist_cm} cm`;
+                    measurementItems[3].querySelector('.measurement-value').textContent = `${measurements.hip_cm} cm`;
+                    
+                    // Display multi-brand results
+                    displayMultiBrandResults(result.brand_predictions);
+                    
+                    // Scroll to results
+                    document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('loading-section').style.display = 'none';
+                alert('Analysis failed. Please try again.');
+            });
+        }
+        
+        // Initialize
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('results-section').style.display = 'none';
+        
+        // Image preview
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const preview = document.getElementById('imagePreview');
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    </script>
+</body>
+</html>

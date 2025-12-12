@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSize AI - Get Your Perfect Size</title>
+    <link rel="stylesheet" href="/static/features.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/" class="logo-link">
+                    <div class="logo-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <span class="logo-text">SmartSize<span class="ai-text">AI</span></span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/features" class="nav-link active">Get Size</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/" class="back-home">
+                    <i class="fas fa-arrow-left"></i>
+                    Back Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="features-header">
+                <div class="header-content">
+                    <h1>Find Your Perfect Size</h1>
+                    <p>Upload your photo or enter measurements to get size recommendations across 6 top brands automatically</p>
+                </div>
+            </div>
+
+            <!-- Method Selector -->
+            <div class="method-selector">
+                <div class="selector-tabs">
+                    <button class="tab-btn active" data-tab="photo">
+                        <i class="fas fa-camera"></i>
+                        <span>Photo Analysis</span>
+                        <div class="tab-badge">AI Powered</div>
+                    </button>
+                    <button class="tab-btn" data-tab="measurements">
+                        <i class="fas fa-ruler-combined"></i>
+                        <span>Manual Measurements</span>
+                        <div class="tab-badge">AI Powered</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Panels -->
+            <div class="content-panels">
+                <!-- Photo Analysis Panel -->
+                <div class="panel active" id="photo-panel">
+                    <div class="panel-content">
+                        <div class="upload-section">
+                            <div class="upload-container">
+                                <div class="upload-box" id="photoUploadBox">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-camera"></i>
+                                    </div>
+                                    <h3>Upload Your Full Body Photo</h3>
+                                    <p>For best results, stand straight in fitted clothing against a plain background</p>
+                                    <div class="upload-requirements">
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Full body visible</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Good lighting</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Fitted clothing</span>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="photoInput" accept="image/*" hidden>
+                                    <button class="upload-btn primary" onclick="document.getElementById('photoInput').click()">
+                                        <i class="fas fa-camera"></i>
+                                        Choose Photo
+                                    </button>
+                                    <div class="image-preview" id="photoPreview"></div>
+                                </div>
+
+                                <!-- Clothing Type Selection Only -->
+                                <div class="preferences-section">
+                                    <div class="preferences-grid">
+                                        <div class="input-group">
+                                            <label for="photoClothingType">
+                                                <i class="fas fa-tshirt"></i>
+                                                Clothing Type
+                                            </label>
+                                            <select id="photoClothingType">
+                                                <option value="T-Shirts">T-Shirts</option>
+                                                <option value="Shirts">Shirts</option>
+                                                <option value="Jeans">Jeans</option>
+                                                <option value="Trousers">Trousers</option>
+                                                <option value="Dresses">Dresses</option>
+                                                <option value="Jackets">Jackets</option>
+                                                <option value="Sweaters">Sweaters</option>
+                                                <option value="Shorts">Shorts</option>
+                                                <option value="Skirts">Skirts</option>
+                                                <option value="Activewear">Activewear</option>
+                                                <option value="Formal Wear">Formal Wear</option>
+                                                <option value="Casual Wear">Casual Wear</option>
+                                            </select>
+                                            <div class="input-hint">Select the type of clothing (optional)</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Manual Measurements Fallback -->
+                                <div class="fallback-section">
+                                    <div class="fallback-toggle">
+                                        <button class="toggle-btn" id="addMeasurementsBtn">
+                                            <i class="fas fa-plus"></i>
+                                            Add Manual Measurements (Optional)
+                                        </button>
+                                    </div>
+                                    <div class="fallback-content" id="measurementsFallback">
+                                        <h4>Enhance Accuracy with Measurements</h4>
+                                        <div class="measurement-grid">
+                                            <div class="input-group">
+                                                <label>Height (cm)</label>
+                                                <input type="number" id="photoHeight" placeholder="170">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Chest (cm)</label>
+                                                <input type="number" id="photoChest" placeholder="90">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Waist (cm)</label>
+                                                <input type="number" id="photoWaist" placeholder="80">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Hip (cm)</label>
+                                                <input type="number" id="photoHip" placeholder="95">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual Measurements Panel -->
+                <div class="panel" id="measurements-panel">
+                    <div class="panel-content">
+                        <div class="measurements-section">
+                            <div class="measurements-guide">
+                                <h3>Enter Your Body Measurements</h3>
+                                <p>Provide your measurements in centimeters for accurate size recommendations</p>
+                                
+                                <div class="guide-tips">
+                                    <div class="tip-card">
+                                        <i class="fas fa-ruler-vertical"></i>
+                                        <div>
+                                            <h4>Height</h4>
+                                            <p>Measure without shoes</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-card">
+                                        <i class="fas fa-tshirt"></i>
+                                        <div>
+                                            <h4>Chest</h4>
+                                            <p>Around the fullest part</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-card">
+                                        <i class="fas fa-waist"></i>
+                                        <div>
+                                            <h4>Waist</h4>
+                                            <p>Around the narrowest part</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-card">
+                                        <i class="fas fa-hips"></i>
+                                        <div>
+                                            <h4>Hip</h4>
+                                            <p>Around the fullest part</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="measurements-input">
+                                <!-- Clothing Type Selection Only -->
+                                <div class="preferences-section">
+                                    <div class="preferences-grid">
+                                        <div class="input-group">
+                                            <label for="manualClothingType">
+                                                <i class="fas fa-tshirt"></i>
+                                                Clothing Type
+                                            </label>
+                                            <select id="manualClothingType">
+                                                <option value="T-Shirts">T-Shirts</option>
+                                                <option value="Shirts">Shirts</option>
+                                                <option value="Jeans">Jeans</option>
+                                                <option value="Trousers">Trousers</option>
+                                                <option value="Dresses">Dresses</option>
+                                                <option value="Jackets">Jackets</option>
+                                                <option value="Sweaters">Sweaters</option>
+                                                <option value="Shorts">Shorts</option>
+                                                <option value="Skirts">Skirts</option>
+                                                <option value="Activewear">Activewear</option>
+                                                <option value="Formal Wear">Formal Wear</option>
+                                                <option value="Casual Wear">Casual Wear</option>
+                                            </select>
+                                            <div class="input-hint">Select the type of clothing (optional)</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="input-grid">
+                                    <div class="input-group">
+                                        <label for="manualHeight">
+                                            <i class="fas fa-ruler-vertical"></i>
+                                            Height (cm)
+                                        </label>
+                                        <input type="number" id="manualHeight" placeholder="170" min="100" max="250">
+                                        <div class="input-hint">Your height in centimeters</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="manualChest">
+                                            <i class="fas fa-tshirt"></i>
+                                            Chest (cm)
+                                        </label>
+                                        <input type="number" id="manualChest" placeholder="90" min="50" max="150">
+                                        <div class="input-hint">Around the fullest part of chest</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="manualWaist">
+                                            <i class="fas fa-waist"></i>
+                                            Waist (cm)
+                                        </label>
+                                        <input type="number" id="manualWaist" placeholder="80" min="50" max="150">
+                                        <div class="input-hint">Around the narrowest part of waist</div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="manualHip">
+                                            <i class="fas fa-hips"></i>
+                                            Hip (cm)
+                                        </label>
+                                        <input type="number" id="manualHip" placeholder="95" min="50" max="150">
+                                        <div class="input-hint">Around the fullest part of hips</div>
+                                    </div>
+                                </div>
+
+                                <!-- Photo Fallback -->
+                                <div class="fallback-section">
+                                    <div class="fallback-toggle">
+                                        <button class="toggle-btn" id="addPhotoBtn">
+                                            <i class="fas fa-plus"></i>
+                                            Add Photo for Better Accuracy (Optional)
+                                        </button>
+                                    </div>
+                                    <div class="fallback-content" id="photoFallback">
+                                        <div class="upload-box small">
+                                            <div class="upload-icon">
+                                                <i class="fas fa-camera"></i>
+                                            </div>
+                                            <p>Add a photo for AI-enhanced accuracy</p>
+                                            <input type="file" id="manualPhotoInput" accept="image/*" hidden>
+                                            <button class="upload-btn secondary" onclick="document.getElementById('manualPhotoInput').click()">
+                                                <i class="fas fa-camera"></i>
+                                                Add Photo
+                                            </button>
+                                            <div class="image-preview" id="manualPhotoPreview"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Section -->
+                <div class="action-section">
+                    <div class="action-content">
+                        <button class="analyze-btn primary large" id="analyzeBtn">
+                            <i class="fas fa-magic"></i>
+                            Analyze My Size
+                        </button>
+                        <div class="action-info">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Your data is 100% private and secure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section (Initially Hidden) -->
+                <div class="results-section" id="resultsSection">
+                    <div class="results-container">
+                        <div class="results-header">
+                            <h2>Your Size Analysis</h2>
+                            <p>Based on AI analysis of your input</p>
+                            <button class="new-analysis-btn" onclick="resetAnalysis()">
+                                <i class="fas fa-redo"></i>
+                                New Analysis
+                            </button>
+                        </div>
+
+                        <div class="results-grid">
+                            <!-- Size Prediction -->
+                            <div class="result-card primary">
+                                <div class="card-header">
+                                    <i class="fas fa-tshirt"></i>
+                                    <h3>Your Recommended Size</h3>
+                                </div>
+                                <div class="size-display" id="sizeDisplay">
+                                    <span class="size-value">-</span>
+                                    <div class="confidence-display">
+                                        <div class="confidence-header">
+                                            <i class="fas fa-chart-line"></i>
+                                            <span>Prediction Confidence</span>
+                                        </div>
+                                        <div class="confidence-meter">
+                                            <div class="confidence-bar">
+                                                <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                                            </div>
+                                            <div class="confidence-percentage" id="confidencePercentage">0%</div>
+                                        </div>
+                                        <div class="confidence-text" id="confidenceText">
+                                            Analysis not completed yet
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="size-reasoning" id="sizeReasoning">
+                                    <p>Complete the analysis to see your personalized size recommendation</p>
+                                </div>
+                            </div>
+
+                            <!-- Measurements -->
+                            <div class="result-card">
+                                <div class="card-header">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <h3>Body Measurements</h3>
+                                </div>
+                                <div class="measurements-list" id="measurementsList">
+                                    <div class="measurement-item">
+                                        <span class="label">Height</span>
+                                        <span class="value">- cm</span>
+                                    </div>
+                                    <div class="measurement-item">
+                                        <span class="label">Chest</span>
+                                        <span class="value">- cm</span>
+                                    </div>
+                                    <div class="measurement-item">
+                                        <span class="label">Waist</span>
+                                        <span class="value">- cm</span>
+                                    </div>
+                                    <div class="measurement-item">
+                                        <span class="label">Hip</span>
+                                        <span class="value">- cm</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Multi-Brand Comparison -->
+                            <div class="result-card full-width">
+                                <div class="card-header">
+                                    <i class="fas fa-store"></i>
+                                    <h3>Multi-Brand Size Comparison</h3>
+                                    <p class="card-subtitle">Your recommended size across 6 top brands</p>
+                                </div>
+                                <div class="brands-grid" id="brandsGrid">
+                                    <div class="brand-placeholder">
+                                        <p>Complete the analysis to see your sizes across different brands</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product Recommendations -->
+                            <div class="result-card full-width">
+                                <div class="card-header">
+                                    <i class="fas fa-star"></i>
+                                    <h3>Recommended For You</h3>
+                                </div>
+                                <div class="products-grid" id="productsGrid">
+                                    <div class="product-placeholder">
+                                        <p>Get personalized product recommendations based on your size</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Section -->
+                        <div class="feedback-section">
+                            <div class="feedback-card">
+                                <h4><i class="fas fa-comment-alt"></i> How was your fit?</h4>
+                                <p>Help us improve by providing feedback on your size recommendation</p>
+                                <div class="feedback-form">
+                                    <div class="form-row">
+                                        <div class="input-group">
+                                            <label>Actual Size You Wear</label>
+                                            <select id="actualSizeSelect">
+                                                <option value="">Select your actual size</option>
+                                                <option value="XS">XS</option>
+                                                <option value="S">S</option>
+                                                <option value="M">M</option>
+                                                <option value="L">L</option>
+                                                <option value="XL">XL</option>
+                                                <option value="XXL">XXL</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Fit Rating</label>
+                                            <div class="rating-stars" id="ratingStars">
+                                                <span class="star" data-rating="1">★</span>
+                                                <span class="star" data-rating="2">★</span>
+                                                <span class="star" data-rating="3">★</span>
+                                                <span class="star" data-rating="4">★</span>
+                                                <span class="star" data-rating="5">★</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="feedback-btn" id="submitFeedbackBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Submit Feedback
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <h3>AI is analyzing your input</h3>
+            <p>Comparing sizes across 6 brands...</p>
+            <div class="loading-steps">
+                <div class="step active">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Processing</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>Measuring</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-store"></i>
+                    <span>Comparing Brands</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/features.js"></script>
+</body>
+</html>
